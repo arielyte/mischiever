@@ -11,7 +11,7 @@ Mischiever is a Linux-only C++14 command-line networking tool for authorized LAN
 - Link libraries: `-lpcap -lsqlite3`.
 - Expected OS: Linux. The code depends on Linux raw sockets, `/proc/net/arp`, `/proc/net/route`, `/proc/sys/net/ipv4/*`, `iptables`, `sysctl`, and optionally `nmcli`.
 - Runtime privileges: root or equivalent capabilities are required for raw sockets, packet capture, and network stack changes.
-- Runtime working directory matters. The SQLite file is opened as `mischiever_history.db`, sniffer output is written under `sniffs/`, and easter egg images are loaded from `misc/`.
+- Runtime working directory matters. The SQLite file is opened as `mischiever_history.db`, and sniffer output is written under `sniffs/`.
 - A syntax-only compile with the Makefile flags succeeded during this documentation pass. A full build was not run because this pass was requested as documentation-only.
 - `make clean` is destructive for local runtime artifacts: it removes the binary, `mischiever_history.db`, and uses `sudo rm -rf sniffs`.
 
@@ -61,7 +61,6 @@ Main menu choices:
 - `3` Target Configuration.
 - `4` Attack History.
 - `5` Exit.
-- `42` and `777` open local cat images through `HelperFunctions::displayImage()`.
 
 Attack menu choices:
 
@@ -416,7 +415,7 @@ Fragile areas:
 - Any code that changes `ip_forward`, `send_redirects`, or `iptables`.
 - The SQLite schema if existing user history should remain readable.
 - The meaning of `AttackModule::run()`, `stop()`, and `get_name()` without updating every module and the menu.
-- The working-directory assumptions for `sniffs/`, `misc/`, and `mischiever_history.db`.
+- The working-directory assumptions for `sniffs/` and `mischiever_history.db`.
 - The legal/safety positioning toward authorized local lab use only.
 
 ## Unfinished Or Fragile Areas

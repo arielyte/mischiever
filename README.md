@@ -133,7 +133,6 @@ Run the binary from the repository root so relative paths resolve correctly:
 
 - `mischiever_history.db` is created in the current working directory.
 - Packet captures are saved under `sniffs/`.
-- Optional local image files are loaded from `misc/`.
 
 ## Runtime Side Effects
 
@@ -200,10 +199,13 @@ src/protocols/nat.cpp     Gateway NAT table pressure simulation
 src/protocols/syn.cpp     TCP SYN traffic generation
 src/headers/              Public headers for the above components
 docs/ai/                  AI-oriented project context and roadmap
-misc/                     Optional local image assets
 sniffs/                   Runtime pcap output directory
 ```
 
 ## Future Work
 
 See `docs/ai/PROJECT_CONTEXT.md`, `docs/ai/ARCHITECTURE.md`, `docs/ai/MODULE_REGISTRY.md`, `docs/ai/ROADMAP.md`, and `docs/ai/CODEX_NEXT_PROMPTS.md` for a deeper technical map and planned improvement path.
+
+## License
+
+Mischiever is licensed under the [MIT License](LICENSE).
